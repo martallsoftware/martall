@@ -50,7 +50,7 @@ export default function ShareMenu({ onPrint, onEmail, onExportHtml, onExportPdf 
       </button>
 
       {open && (
-        <div className="absolute right-0 top-9 z-50 w-44 py-1 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#252538] shadow-xl">
+        <div className="absolute right-0 top-9 z-50 w-44 py-1 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-pop shadow-xl">
           <button
             onClick={() => { onPrint(); setOpen(false); }}
             className="w-full flex items-center gap-2.5 px-3 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"

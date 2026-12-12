@@ -660,7 +660,7 @@ export default function DrawingView({ name, content, darkMode, onChange, obsidia
     <div
       className={
         presenting
-          ? "fixed inset-0 z-[60] martall-drawing martall-presenting bg-white dark:bg-[#121212]"
+          ? "fixed inset-0 z-[60] martall-drawing martall-presenting bg-white dark:bg-ink"
           : "h-full w-full martall-drawing"
       }
     >
@@ -690,7 +690,7 @@ export default function DrawingView({ name, content, darkMode, onChange, obsidia
                 className={`whitespace-nowrap px-3 py-1.5 text-xs rounded-lg border transition-colors ${
                   pagesOpen
                     ? "border-accent text-accent bg-accent/10"
-                    : "border-gray-300 dark:border-gray-600 bg-white dark:bg-[#232329] text-gray-700 dark:text-gray-200 hover:border-accent hover:text-accent"
+                    : "border-gray-300 dark:border-gray-600 bg-white dark:bg-raised text-gray-700 dark:text-gray-200 hover:border-accent hover:text-accent"
                 }`}
                 title="Pages: each frame is a page"
               >
@@ -698,7 +698,7 @@ export default function DrawingView({ name, content, darkMode, onChange, obsidia
               </button>
               <button
                 onClick={() => setMermaidOpen(true)}
-                className="whitespace-nowrap px-3 py-1.5 text-xs rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-[#232329] text-gray-700 dark:text-gray-200 hover:border-accent hover:text-accent transition-colors"
+                className="whitespace-nowrap px-3 py-1.5 text-xs rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-raised text-gray-700 dark:text-gray-200 hover:border-accent hover:text-accent transition-colors"
                 title="Convert Mermaid code into editable shapes"
               >
                 Import Mermaid
@@ -820,7 +820,7 @@ export default function DrawingView({ name, content, darkMode, onChange, obsidia
       )}
 
       {notice && (
-        <div className="fixed bottom-16 left-1/2 -translate-x-1/2 z-50 max-w-lg whitespace-pre-line rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-[#232329] px-4 py-2 text-xs text-gray-700 dark:text-gray-200 shadow-lg">
+        <div className="fixed bottom-16 left-1/2 -translate-x-1/2 z-50 max-w-lg whitespace-pre-line rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-raised px-4 py-2 text-xs text-gray-700 dark:text-gray-200 shadow-lg">
           {notice}
         </div>
       )}
@@ -868,7 +868,7 @@ function MermaidImportDialog({
         if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) run();
       }}
     >
-      <div className="w-[640px] max-w-[calc(100vw-32px)] rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#1e1e2e] shadow-2xl">
+      <div className="w-[640px] max-w-[calc(100vw-32px)] rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-surface shadow-2xl">
         <div className="px-5 py-4 border-b border-gray-200 dark:border-gray-700">
           <h2 className="text-sm font-semibold text-gray-800 dark:text-gray-100">Import Mermaid</h2>
           <p className="text-xs text-gray-500 mt-1">
@@ -883,7 +883,7 @@ function MermaidImportDialog({
             onChange={(e) => setCode(e.target.value)}
             spellCheck={false}
             rows={14}
-            className="w-full px-3 py-2 text-xs font-mono rounded-md border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-[#16162a] text-gray-800 dark:text-gray-200 focus:outline-none focus:ring-2 focus:ring-accent/50 resize-y"
+            className="w-full px-3 py-2 text-xs font-mono rounded-md border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-sunk text-gray-800 dark:text-gray-200 focus:outline-none focus:ring-2 focus:ring-accent/50 resize-y"
           />
           {error && <p className="mt-2 text-xs text-red-500 whitespace-pre-wrap">{error}</p>}
         </div>
@@ -929,7 +929,7 @@ function PresentBar(p: PresentBarProps) {
     }`;
   const sep = <div className="w-px h-6 bg-gray-300 dark:bg-gray-600 mx-1" />;
   return (
-    <div className="fixed bottom-5 left-1/2 -translate-x-1/2 z-[70] flex items-center gap-1 px-2 py-1.5 rounded-xl border border-gray-300 dark:border-gray-600 bg-white/95 dark:bg-[#232329]/95 shadow-xl">
+    <div className="fixed bottom-5 left-1/2 -translate-x-1/2 z-[70] flex items-center gap-1 px-2 py-1.5 rounded-xl border border-gray-300 dark:border-gray-600 bg-white/95 dark:bg-raised/95 shadow-xl">
       <button className={btn(p.tool === "laser")} onClick={() => p.onTool("laser")} title="Laser pointer (L)">
         <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
           <circle cx="14.5" cy="5.5" r="2.5" fill="currentColor" stroke="none" />
@@ -988,7 +988,7 @@ function PagesPanel({ pages, active, onGoto, onRename, onMove, onAdd, onClose }:
   const [editing, setEditing] = useState<string | null>(null);
   const [draft, setDraft] = useState("");
   return (
-    <div className="absolute top-16 right-3 z-20 w-60 max-h-[calc(100%-9rem)] flex flex-col rounded-xl border border-gray-300 dark:border-gray-600 bg-white/95 dark:bg-[#232329]/95 shadow-lg text-sm text-gray-700 dark:text-gray-200">
+    <div className="absolute top-16 right-3 z-20 w-60 max-h-[calc(100%-9rem)] flex flex-col rounded-xl border border-gray-300 dark:border-gray-600 bg-white/95 dark:bg-raised/95 shadow-lg text-sm text-gray-700 dark:text-gray-200">
       <div className="flex items-center justify-between px-3 py-2 border-b border-gray-200 dark:border-gray-700">
         <span className="font-semibold text-xs uppercase tracking-wider text-gray-500 dark:text-gray-400">Pages</span>
         <button onClick={onClose} className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200" title="Hide pages">
@@ -1034,7 +1034,7 @@ function PagesPanel({ pages, active, onGoto, onRename, onMove, onAdd, onClose }:
                     onRename(f, draft);
                     setEditing(null);
                   }}
-                  className="flex-1 min-w-0 px-1 py-0 text-sm rounded border border-accent bg-white dark:bg-[#16162a] outline-none"
+                  className="flex-1 min-w-0 px-1 py-0 text-sm rounded border border-accent bg-white dark:bg-sunk outline-none"
                 />
               ) : (
                 <span className="flex-1 truncate">{pageTitle(f, i)}</span>

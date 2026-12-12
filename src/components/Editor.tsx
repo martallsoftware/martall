@@ -298,7 +298,7 @@ function EditorImpl({ content, onChange, notePath }: Props, ref: React.Ref<Edito
       {/* Wiki-link autocomplete popup */}
       {suggest && suggestions.length > 0 && (
         <div
-          className="absolute z-40 min-w-[200px] max-w-[320px] py-1 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#252538] shadow-xl max-h-[240px] overflow-y-auto"
+          className="absolute z-40 min-w-[200px] max-w-[320px] py-1 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-pop shadow-xl max-h-[240px] overflow-y-auto"
           style={{ left: suggest.x, top: suggest.y }}
         >
           {suggestions.map((n, i) => (
@@ -333,7 +333,7 @@ function EditorImpl({ content, onChange, notePath }: Props, ref: React.Ref<Edito
       )}
 
       {/* Toolbar */}
-      <div className="absolute bottom-2 right-3 flex items-center gap-1 px-2 py-1 rounded-xl border border-gray-200/80 dark:border-gray-700/60 bg-white/90 dark:bg-[#1e1e2e]/90 backdrop-blur-sm shadow-lg">
+      <div className="absolute bottom-2 right-3 flex items-center gap-1 px-2 py-1 rounded-xl border border-gray-200/80 dark:border-gray-700/60 bg-white/90 dark:bg-surface/90 backdrop-blur-sm shadow-lg">
         {/* Task button */}
         <button
           onClick={openTaskDialog}

@@ -12,6 +12,8 @@ export interface TreeNode {
 export interface NoteContent {
   path: string;
   content: string;
+  /** File modification time, unix seconds (0 if unknown). */
+  modified?: number;
 }
 
 export interface Vault {
@@ -33,6 +35,10 @@ export interface SearchResult {
   snippet: string;
   vault?: string;
   vault_path?: string;
+  created_at?: number;
+  updated_at?: number;
+  /** Note kind for the icon (see TreeNode.kind). */
+  kind?: string;
 }
 
 export interface TagInfo {

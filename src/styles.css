@@ -2,15 +2,52 @@
 @tailwind components;
 @tailwind utilities;
 
+/* UI colours as "r g b" (used by tailwind.config.js). These are the default
+   look; a skin (src/utils/skins.ts) overrides them on <html>. */
+:root {
+  --gray-50: 249 250 251;
+  --gray-100: 243 244 246;
+  --gray-200: 229 231 235;
+  --gray-300: 209 213 219;
+  --gray-400: 156 163 175;
+  --gray-500: 107 114 128;
+  --gray-600: 75 85 99;
+  --gray-700: 55 65 81;
+  --gray-800: 31 41 55;
+  --gray-900: 17 24 39;
+  --gray-950: 3 7 18;
+  --white: 255 255 255;
+  --accent: 34 197 94;
+  --deep: 24 24 37;
+  --surface: 30 30 46;
+  --sunk: 22 22 42;
+  --pop: 37 37 56;
+  --raised: 35 35 41;
+  --ink: 18 18 18;
+  --scroll-track: 240 240 244;
+  --scroll-thumb: 192 192 208;
+  --ui-font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+.dark {
+  --scroll-track: 30 30 46;
+  --scroll-thumb: 58 58 94;
+}
+
+/* Skins: how square things are (round things stay round). */
+[data-corners="soft"] .rounded-lg,
+[data-corners="soft"] .rounded-xl,
+[data-corners="soft"] .rounded-2xl { border-radius: 4px !important; }
+[data-corners="square"] .rounded,
+[data-corners="square"] .rounded-md,
+[data-corners="square"] .rounded-lg,
+[data-corners="square"] .rounded-xl,
+[data-corners="square"] .rounded-2xl { border-radius: 1px !important; }
+
 /* Scrollbars */
-.dark ::-webkit-scrollbar { width: 8px; height: 8px; }
-.dark ::-webkit-scrollbar-track { background: #1e1e2e; }
-.dark ::-webkit-scrollbar-thumb { background: #3a3a5e; border-radius: 4px; }
-.dark ::-webkit-scrollbar-thumb:hover { background: #4a4a6e; }
 ::-webkit-scrollbar { width: 8px; height: 8px; }
-::-webkit-scrollbar-track { background: #f0f0f4; }
-::-webkit-scrollbar-thumb { background: #c0c0d0; border-radius: 4px; }
-::-webkit-scrollbar-thumb:hover { background: #a0a0b0; }
+::-webkit-scrollbar-track { background: rgb(var(--scroll-track)); }
+::-webkit-scrollbar-thumb { background: rgb(var(--scroll-thumb)); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: rgb(var(--scroll-thumb) / 0.8); }
 
 /* Prevent UI text selection */
 .select-none-ui {
@@ -43,8 +80,8 @@
 .markdown-body code { background: rgba(128,128,128,0.15); padding: 0.15em 0.4em; border-radius: 4px; font-size: 0.9em; font-family: "JetBrains Mono", "Fira Code", "Consolas", monospace; }
 .markdown-body pre { background: rgba(0,0,0,0.15); padding: 1em; border-radius: 8px; overflow-x: auto; margin: 0.75em 0; }
 .markdown-body pre code { background: none; padding: 0; }
-.markdown-body blockquote { border-left: 3px solid #22C55E; padding-left: 1em; margin: 0.75em 0; opacity: 0.85; }
-.markdown-body a { color: #22C55E; text-decoration: underline; }
+.markdown-body blockquote { border-left: 3px solid rgb(var(--accent)); padding-left: 1em; margin: 0.75em 0; opacity: 0.85; }
+.markdown-body a { color: rgb(var(--accent)); text-decoration: underline; }
 .markdown-body table { border-collapse: collapse; margin: 0.75em 0; width: 100%; }
 .markdown-body th, .markdown-body td { border: 1px solid rgba(128,128,128,0.3); padding: 0.4em 0.8em; text-align: left; }
 .markdown-body th { font-weight: 600; }
@@ -52,7 +89,7 @@
 .markdown-body img { max-width: 100%; border-radius: 8px; }
 .markdown-body input[type="checkbox"] { margin-right: 0.4em; }
 .markdown-body .wiki-link {
-  color: #22C55E;
+  color: rgb(var(--accent));
   text-decoration: none;
   border-bottom: 1px dashed currentColor;
   padding-bottom: 1px;
@@ -108,4 +145,12 @@ input[type="date"].date-empty:focus::-webkit-datetime-edit { color: inherit; }
   max-width: 100% !important;
   height: auto;
   max-height: var(--embed-max-h, none);
+}
+
+/* Search result snippets: matched words */
+.search-snippet mark {
+  background: rgb(var(--accent) / 0.25);
+  color: inherit;
+  border-radius: 2px;
+  padding: 0 1px;
 }

@@ -9,7 +9,7 @@ use walkdir::WalkDir;
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 
-#[derive(Debug, Clone, Serialize)]
+#[derive(Debug, Clone, Default, Serialize)]
 pub struct SearchResult {
     pub path: String,
     pub title: String,
@@ -18,6 +18,13 @@ pub struct SearchResult {
     pub vault: String,
     #[serde(default)]
     pub vault_path: String,
+    /// For the result list: dates (unix seconds) and note kind (icon).
+    #[serde(default)]
+    pub created_at: i64,
+    #[serde(default)]
+    pub updated_at: i64,
+    #[serde(default)]
+    pub kind: String,
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -730,7 +737,8 @@ pub fn search(conn: &Connection, notes_dir: &str, query: &str) -> Vec<SearchResu
 
     let mut stmt = conn
         .prepare(
-            "SELECT n.rel_path, n.title, snippet(notes_fts, 1, '<mark>', '</mark>', '...', 48) as snippet
+            "SELECT n.rel_path, n.title, snippet(notes_fts, 1, '<mark>', '</mark>', '...', 48) as snippet,
+                    n.created_at, n.updated_at, n.content
              FROM notes_fts
              JOIN notes n ON n.id = notes_fts.rowid
              WHERE notes_fts MATCH ?
@@ -744,6 +752,7 @@ pub fn search(conn: &Connection, notes_dir: &str, query: &str) -> Vec<SearchResu
         let rp: String = row.get(0)?;
         let title: String = row.get(1)?;
         let snippet: String = row.get(2)?;
+        let content: String = row.get(5)?;
         let full_path = root.join(&rp).to_string_lossy().to_string();
         Ok(SearchResult {
             path: full_path,
@@ -751,6 +760,9 @@ pub fn search(conn: &Connection, notes_dir: &str, query: &str) -> Vec<SearchResu
             snippet,
             vault: String::new(),
             vault_path: String::new(),
+            created_at: row.get(3)?,
+            updated_at: row.get(4)?,
+            kind: note_kind(&rp, &content).to_string(),
         })
     })
     .unwrap()
@@ -806,6 +818,7 @@ pub fn get_notes_by_tag(conn: &Connection, notes_dir: &str, tag: &str) -> Vec<Se
             snippet,
             vault: String::new(),
             vault_path: String::new(),
+            ..Default::default()
         })
     })
     .unwrap()

@@ -62,7 +62,7 @@ export default function TableDialog({ onInsert, onClose }: Props) {
   return (
     <div
       ref={ref}
-      className="absolute bottom-10 right-0 z-50 w-[280px] rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#1e1e2e] shadow-2xl"
+      className="absolute bottom-10 right-0 z-50 w-[280px] rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-surface shadow-2xl"
     >
       {/* Header */}
       <div className="px-4 py-3 border-b border-gray-200 dark:border-gray-700">
@@ -113,7 +113,7 @@ export default function TableDialog({ onInsert, onClose }: Props) {
               max={10}
               value={cols}
               onChange={(e) => setCols(Math.max(1, Math.min(10, parseInt(e.target.value) || 1)))}
-              className="w-16 px-2 py-1 text-sm rounded-md border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-[#16162a] focus:outline-none focus:ring-1 focus:ring-accent/50"
+              className="w-16 px-2 py-1 text-sm rounded-md border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-sunk focus:outline-none focus:ring-1 focus:ring-accent/50"
             />
           </div>
           <div>
@@ -124,7 +124,7 @@ export default function TableDialog({ onInsert, onClose }: Props) {
               max={20}
               value={rows}
               onChange={(e) => setRows(Math.max(1, Math.min(20, parseInt(e.target.value) || 1)))}
-              className="w-16 px-2 py-1 text-sm rounded-md border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-[#16162a] focus:outline-none focus:ring-1 focus:ring-accent/50"
+              className="w-16 px-2 py-1 text-sm rounded-md border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-sunk focus:outline-none focus:ring-1 focus:ring-accent/50"
             />
           </div>
         </div>

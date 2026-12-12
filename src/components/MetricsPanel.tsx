@@ -70,7 +70,7 @@ export function MetricsBar({ content, onContentChange }: BarProps) {
             onKeyDown={(e) => {
               if (e.key === "Enter") save();
             }}
-            className="mt-0.5 w-20 px-2 py-1 text-sm rounded-md border border-gray-300 dark:border-gray-600 bg-white dark:bg-[#16162a] text-gray-800 dark:text-gray-200 focus:outline-none focus:ring-2 focus:ring-accent/50"
+            className="mt-0.5 w-20 px-2 py-1 text-sm rounded-md border border-gray-300 dark:border-gray-600 bg-white dark:bg-sunk text-gray-800 dark:text-gray-200 focus:outline-none focus:ring-2 focus:ring-accent/50"
           />
         </label>
       ))}

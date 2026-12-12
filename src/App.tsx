@@ -4,6 +4,7 @@ import { getCurrentWindow } from "@tauri-apps/api/window";
 import { useSettings, useTree, useNote, useNodeOps } from "./hooks/useTauri";
 import { useSearch, useTags } from "./hooks/useSearch";
 import TreeView, { existingNotePath } from "./components/TreeView";
+import UpdatedAt from "./components/UpdatedAt";
 import Editor, { type EditorHandle } from "./components/Editor";
 import DashboardView, { isDashboardNote } from "./components/DashboardView";
 import Preview from "./components/Preview";
@@ -706,6 +707,14 @@ ${previewEl.innerHTML}
 
   const treeCounts = useMemo(() => countTree(tree), [tree]);
 
+  // Skin notes for Settings: the .md files in the vault's top-level Skins folder.
+  const skinNotes = useMemo(() => {
+    const folder = tree.find((n) => n.is_folder && n.name === "Skins");
+    return (folder?.children ?? [])
+      .filter((n) => !n.is_folder && /\.md$/i.test(n.path))
+      .map((n) => ({ path: n.path, name: n.name }));
+  }, [tree]);
+
   // Determine the "current folder" based on the open note
   const currentFolder = useMemo(() => {
     if (!note) return settings.notes_directory;
@@ -747,7 +756,7 @@ ${previewEl.innerHTML}
   if (!loaded) return null;
 
   return (
-    <div className="flex h-screen w-screen overflow-hidden bg-gray-50 text-gray-900 dark:bg-[#181825] dark:text-gray-100 select-none-ui">
+    <div className="flex h-screen w-screen overflow-hidden bg-gray-50 text-gray-900 dark:bg-deep dark:text-gray-100 select-none-ui">
       {/* Icon Rail */}
       <IconRail
         active={activePanel}
@@ -760,7 +769,7 @@ ${previewEl.innerHTML}
 
       {/* Sidebar Panel */}
       <aside
-        className={`relative flex-shrink-0 flex flex-col border-r border-gray-200 dark:border-gray-700/50 bg-white dark:bg-[#1e1e2e] ${
+        className={`relative flex-shrink-0 flex flex-col border-r border-gray-200 dark:border-gray-700/50 bg-white dark:bg-surface ${
           resizingSidebar ? "" : "transition-all duration-200"
         } ${sidebarOpen ? "" : "overflow-hidden"}`}
         style={{ width: sidebarOpen ? sidebarWidth : 0 }}
@@ -903,6 +912,7 @@ ${previewEl.innerHTML}
               onClear={clearSearch}
               scope={scope}
               setScope={setScope}
+              rootDir={settings.notes_directory}
             />
           </div>
         )}
@@ -928,7 +938,7 @@ ${previewEl.innerHTML}
       {/* Main area */}
       <div className="flex-1 flex flex-col min-w-0">
         {/* Top bar */}
-        <header className="flex items-center gap-3 px-3 py-2 border-b border-gray-200 dark:border-gray-700/50 bg-white dark:bg-[#1e1e2e]">
+        <header className="flex items-center gap-3 px-3 py-2 border-b border-gray-200 dark:border-gray-700/50 bg-white dark:bg-surface">
           {/* Hamburger */}
           <button
             onClick={() => setSidebarOpen(!sidebarOpen)}
@@ -1030,6 +1040,9 @@ ${previewEl.innerHTML}
               </svg>
             </button>
           )}
+
+          {/* When the open note's file was last saved */}
+          {note && activePanel !== "graph" && <UpdatedAt modified={note.modified} />}
 
           <div className="flex-1" />
 
@@ -1236,6 +1249,7 @@ ${previewEl.innerHTML}
       {showSettings && (
         <SettingsModal
           settings={settings}
+          skins={skinNotes}
           onSave={async (s) => {
             await updateSettings(s);
           }}

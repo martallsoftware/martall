@@ -3,6 +3,7 @@ import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import LuaLiveBlock from "./LuaLiveBlock";
 import { parseDashboard, type Widget } from "../utils/parseDashboard";
+import { appLocale } from "../utils/locale";
 
 interface Props {
   content: string;
@@ -84,8 +85,8 @@ function WidgetCard({
           >
             <Markdown remarkPlugins={[remarkGfm]}>
               {widget.body
-                .replace(/\{\{date\}\}/g, new Date().toLocaleDateString())
-                .replace(/\{\{time\}\}/g, new Date().toLocaleTimeString())}
+                .replace(/\{\{date\}\}/g, new Date().toLocaleDateString(appLocale()))
+                .replace(/\{\{time\}\}/g, new Date().toLocaleTimeString(appLocale()))}
             </Markdown>
           </div>
         )}

@@ -125,7 +125,7 @@ export default function EmojiPicker({ onSelect, onClose }: Props) {
   return (
     <div
       ref={ref}
-      className="absolute bottom-10 right-0 z-50 w-[340px] rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#1e1e2e] shadow-2xl flex flex-col"
+      className="absolute bottom-10 right-0 z-50 w-[340px] rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-surface shadow-2xl flex flex-col"
       style={{ maxHeight: "380px" }}
     >
       {/* Search */}
@@ -136,7 +136,7 @@ export default function EmojiPicker({ onSelect, onClose }: Props) {
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Search emojis..."
-          className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-[#16162a] focus:outline-none focus:ring-1 focus:ring-accent/50"
+          className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-sunk focus:outline-none focus:ring-1 focus:ring-accent/50"
         />
       </div>
 
