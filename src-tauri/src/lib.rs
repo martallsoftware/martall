@@ -69,6 +69,9 @@ pub struct TreeNode {
 pub struct NoteContent {
     pub path: String,
     pub content: String,
+    /// Last modification time of the file (unix seconds), for "Updated …" in the header.
+    #[serde(default)]
+    pub modified: i64,
 }
 
 // ---------------------------------------------------------------------------
@@ -83,6 +86,34 @@ pub struct AppState {
 // ---------------------------------------------------------------------------
 // Helper: build tree recursively
 // ---------------------------------------------------------------------------
+
+/// Folder with skins (the app's look: colours, font, corners), as in lurix.
+const SKINS_FOLDER: &str = "Skins";
+
+/// Starter skins, written once when the vault has no Skins folder yet.
+const SKIN_STARTER: &[(&str, &str)] = &[
+    ("Retro.md", include_str!("../starter/Skins/Retro.md")),
+    ("Neon Night.md", include_str!("../starter/Skins/Neon Night.md")),
+    ("Deep Ocean.md", include_str!("../starter/Skins/Deep Ocean.md")),
+    ("Paper.md", include_str!("../starter/Skins/Paper.md")),
+    ("Pocket Grey.md", include_str!("../starter/Skins/Pocket Grey.md")),
+    ("Graphite.md", include_str!("../starter/Skins/Graphite.md")),
+    ("Chalk.md", include_str!("../starter/Skins/Chalk.md")),
+];
+
+/// Adds the Skins folder with the starter skins if the vault has none.
+/// (Deleting skins you don't want is fine; the folder isn't refilled.)
+fn ensure_skins(root: &Path) -> Result<(), String> {
+    let dir = root.join(SKINS_FOLDER);
+    if dir.exists() {
+        return Ok(());
+    }
+    fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
+    for (name, body) in SKIN_STARTER {
+        fs::write(dir.join(name), body).map_err(|e| e.to_string())?;
+    }
+    Ok(())
+}
 
 /// Data the tree needs besides the file system: note kinds and pin weights,
 /// both keyed by path relative to the vault root.
@@ -353,15 +384,63 @@ fn read_tree(state: State<'_, AppState>) -> Vec<TreeNode> {
     let settings = state.settings.lock().unwrap();
     let root = Path::new(&settings.notes_directory);
     let _ = fs::create_dir_all(root);
+    let _ = ensure_skins(root);
     let kinds = database::note_kinds(&state.db.lock().unwrap());
     let ctx = TreeCtx { root, kinds, weights: load_weights(root) };
     build_tree(root, &ctx)
 }
 
+/// macOS locale "en_US@rg=sezzzz" (English, region Sweden) → "en-SE";
+/// "sv_SE" → "sv-SE". The region override `rg=` wins over the base region.
+fn parse_apple_locale(raw: &str) -> Option<String> {
+    let mut parts = raw.trim().splitn(2, '@');
+    let base = parts.next()?.trim();
+    let mut sub = base.split(['_', '-']);
+    let lang = sub.next().filter(|l| !l.is_empty())?.to_lowercase();
+    let mut region = sub.next().map(|r| r.to_uppercase());
+    if let Some(opts) = parts.next() {
+        for opt in opts.split(';') {
+            if let Some(rg) = opt.strip_prefix("rg=") {
+                if rg.len() >= 2 {
+                    region = Some(rg[..2].to_uppercase());
+                }
+            }
+        }
+    }
+    Some(match region {
+        Some(r) if !r.is_empty() => format!("{}-{}", lang, r),
+        _ => lang,
+    })
+}
+
+/// The user's region for date and time formats. The webview only knows the
+/// app language (e.g. en-US), not the region set in System Settings.
+#[tauri::command]
+fn system_locale() -> Option<String> {
+    #[cfg(target_os = "macos")]
+    {
+        let out = std::process::Command::new("defaults")
+            .args(["read", "-g", "AppleLocale"])
+            .output()
+            .ok()?;
+        parse_apple_locale(&String::from_utf8_lossy(&out.stdout))
+    }
+    #[cfg(not(target_os = "macos"))]
+    {
+        // e.g. LANG=sv_SE.UTF-8 on Linux; Windows usually has none (webview default is used).
+        let lang = std::env::var("LC_TIME").or_else(|_| std::env::var("LANG")).ok()?;
+        parse_apple_locale(lang.split('.').next()?)
+    }
+}
+
 #[tauri::command]
 fn read_note(path: String) -> Result<NoteContent, String> {
     let content = fs::read_to_string(&path).map_err(|e| e.to_string())?;
-    Ok(NoteContent { path, content })
+    let modified = fs::metadata(&path)
+        .and_then(|m| m.modified())
+        .map(|t| t.duration_since(UNIX_EPOCH).unwrap_or_default().as_secs() as i64)
+        .unwrap_or(0);
+    Ok(NoteContent { path, content, modified })
 }
 
 #[tauri::command]
@@ -1710,6 +1789,7 @@ pub fn run() {
             create_folder,
             create_note,
             create_drawing,
+            system_locale,
             set_weights,
             write_export_file,
             list_templates,
@@ -1781,6 +1861,42 @@ mod weight_tests {
         rekey_weights(&root, "Work/Proj/b.md", None);
         assert_eq!(load_weights(&root).len(), 1);
         fs::remove_dir_all(&root).unwrap();
+    }
+}
+
+#[cfg(test)]
+mod skin_tests {
+    use super::*;
+
+    #[test]
+    fn seeds_skins_once() {
+        let root = std::env::temp_dir().join(format!("martall-skins-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&root);
+        fs::create_dir_all(&root).unwrap();
+        ensure_skins(&root).unwrap();
+        for (name, body) in SKIN_STARTER {
+            let text = fs::read_to_string(root.join(SKINS_FOLDER).join(name)).unwrap();
+            assert_eq!(&text, body);
+            assert!(text.contains("```skin\n{"), "{} has a skin block", name);
+        }
+        fs::remove_file(root.join(SKINS_FOLDER).join("Retro.md")).unwrap();
+        ensure_skins(&root).unwrap();
+        assert!(!root.join(SKINS_FOLDER).join("Retro.md").exists(), "deleted skins stay deleted");
+        fs::remove_dir_all(&root).unwrap();
+    }
+}
+
+#[cfg(test)]
+mod locale_tests {
+    use super::*;
+
+    #[test]
+    fn parses_apple_locales() {
+        assert_eq!(parse_apple_locale("en_US@rg=sezzzz\n").as_deref(), Some("en-SE"));
+        assert_eq!(parse_apple_locale("sv_SE").as_deref(), Some("sv-SE"));
+        assert_eq!(parse_apple_locale("en_GB@currency=EUR;rg=dezzzz").as_deref(), Some("en-DE"));
+        assert_eq!(parse_apple_locale("de").as_deref(), Some("de"));
+        assert_eq!(parse_apple_locale(""), None);
     }
 }
 

@@ -48,7 +48,7 @@ const STATUS_DATE_ROWS: { key: DateKey; label: string; emoji: string }[] = [
 ];
 
 const inputCls =
-  "w-full px-2.5 py-1.5 text-sm rounded-md border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-[#16162a] text-gray-800 dark:text-gray-200 focus:outline-none focus:ring-2 focus:ring-accent/50";
+  "w-full px-2.5 py-1.5 text-sm rounded-md border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-sunk text-gray-800 dark:text-gray-200 focus:outline-none focus:ring-2 focus:ring-accent/50";
 
 export default function TaskDialog({ initial, isNew, onApply, onCancel }: Props) {
   const today = todayIso();
@@ -130,7 +130,7 @@ export default function TaskDialog({ initial, isNew, onApply, onCancel }: Props)
             onChange={(e) => setDate(key, e.target.value)}
             title={value ? value : `Pick ${label.toLowerCase()} date`}
             className={
-              "px-1.5 py-1 text-xs rounded-md border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-[#16162a] text-gray-700 dark:text-gray-300 [color-scheme:light] dark:[color-scheme:dark]" +
+              "px-1.5 py-1 text-xs rounded-md border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-sunk text-gray-700 dark:text-gray-300 [color-scheme:light] dark:[color-scheme:dark]" +
               (value ? "" : " date-empty")
             }
           />
@@ -147,7 +147,7 @@ export default function TaskDialog({ initial, isNew, onApply, onCancel }: Props)
         if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) apply();
       }}
     >
-      <div className="w-[520px] max-w-[calc(100vw-32px)] max-h-[calc(100vh-32px)] overflow-y-auto rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#1e1e2e] shadow-2xl">
+      <div className="w-[520px] max-w-[calc(100vw-32px)] max-h-[calc(100vh-32px)] overflow-y-auto rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-surface shadow-2xl">
         <div className="px-5 py-4 border-b border-gray-200 dark:border-gray-700 flex items-center justify-between">
           <h2 className="text-sm font-semibold">{isNew ? "Create task" : "Edit task"}</h2>
           <button onClick={onCancel} className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200" title="Cancel">

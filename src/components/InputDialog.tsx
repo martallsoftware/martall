@@ -92,7 +92,7 @@ export default function InputDialog({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
-      <div className="w-[360px] rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#1e1e2e] shadow-2xl">
+      <div className="w-[360px] rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-surface shadow-2xl">
         <div className="px-5 py-4 border-b border-gray-200 dark:border-gray-700">
           <h2 className="text-sm font-semibold">{title}</h2>
         </div>
@@ -107,7 +107,7 @@ export default function InputDialog({
               if (e.key === "Escape") onCancel();
             }}
             placeholder={placeholder}
-            className="w-full px-3 py-2 text-sm rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-[#16162a] focus:outline-none focus:ring-2 focus:ring-accent/50"
+            className="w-full px-3 py-2 text-sm rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-sunk focus:outline-none focus:ring-2 focus:ring-accent/50"
           />
           {withTemplates && (
             <label className="block mt-3 text-xs text-gray-500 dark:text-gray-400">
@@ -119,7 +119,7 @@ export default function InputDialog({
                   if (e.key === "Enter") handleSubmit();
                   if (e.key === "Escape") onCancel();
                 }}
-                className="mt-1 w-full px-3 py-2 text-sm rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-[#16162a] text-gray-800 dark:text-gray-200 focus:outline-none focus:ring-2 focus:ring-accent/50"
+                className="mt-1 w-full px-3 py-2 text-sm rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-sunk text-gray-800 dark:text-gray-200 focus:outline-none focus:ring-2 focus:ring-accent/50"
               >
                 <option value="">Blank</option>
                 <option value={DRAWING_TEMPLATE}>✏️ Excalidraw drawing</option>
@@ -155,7 +155,7 @@ export default function InputDialog({
                   if (e.key === "Enter") handleSubmit();
                   if (e.key === "Escape") onCancel();
                 }}
-                className="mt-1 w-full px-3 py-2 text-sm rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-[#16162a] text-gray-800 dark:text-gray-200 focus:outline-none focus:ring-2 focus:ring-accent/50"
+                className="mt-1 w-full px-3 py-2 text-sm rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-sunk text-gray-800 dark:text-gray-200 focus:outline-none focus:ring-2 focus:ring-accent/50"
               />
             </label>
           ))}

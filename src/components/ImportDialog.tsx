@@ -111,7 +111,7 @@ export default function ImportDialog({ folders, rootDir, onDone, onClose, dropCa
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
-      <div className="w-[440px] max-h-[520px] flex flex-col rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#1e1e2e] shadow-2xl">
+      <div className="w-[440px] max-h-[520px] flex flex-col rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-surface shadow-2xl">
         {/* Header */}
         <div className="flex items-center justify-between px-5 py-4 border-b border-gray-200 dark:border-gray-700">
           <h2 className="text-sm font-semibold">Import notes and drawings</h2>
@@ -221,7 +221,7 @@ export default function ImportDialog({ folders, rootDir, onDone, onClose, dropCa
               <select
                 value={targetFolder}
                 onChange={(e) => setTargetFolder(e.target.value)}
-                className="w-full px-3 py-2 text-xs rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-[#16162a] focus:outline-none focus:ring-1 focus:ring-accent/50"
+                className="w-full px-3 py-2 text-xs rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-sunk focus:outline-none focus:ring-1 focus:ring-accent/50"
               >
                 <option value="">/ (root)</option>
                 {flatFolders.map((f) => (

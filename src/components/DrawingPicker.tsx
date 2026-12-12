@@ -85,7 +85,7 @@ export default function DrawingPicker({ notePath, onInsert, onClose }: Props) {
   return (
     <div
       ref={ref}
-      className="absolute bottom-10 right-0 z-50 w-[340px] rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#1e1e2e] shadow-2xl flex flex-col"
+      className="absolute bottom-10 right-0 z-50 w-[340px] rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-surface shadow-2xl flex flex-col"
       style={{ maxHeight: "460px" }}
     >
       <div className="px-4 py-3 border-b border-gray-200 dark:border-gray-700">
@@ -98,7 +98,7 @@ export default function DrawingPicker({ notePath, onInsert, onClose }: Props) {
             if (e.key === "Enter" && drawings[0]) insert(drawingName(drawings[0].path));
           }}
           placeholder="Search drawings…"
-          className="w-full px-2.5 py-1.5 text-sm rounded-md border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-[#16162a] focus:outline-none focus:ring-2 focus:ring-accent/50"
+          className="w-full px-2.5 py-1.5 text-sm rounded-md border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-sunk focus:outline-none focus:ring-2 focus:ring-accent/50"
         />
       </div>
 
@@ -129,7 +129,7 @@ export default function DrawingPicker({ notePath, onInsert, onClose }: Props) {
             value={newName}
             onChange={(e) => setNewName(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && create()}
-            className="flex-1 min-w-0 px-2.5 py-1.5 text-sm rounded-md border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-[#16162a] focus:outline-none focus:ring-2 focus:ring-accent/50"
+            className="flex-1 min-w-0 px-2.5 py-1.5 text-sm rounded-md border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-sunk focus:outline-none focus:ring-2 focus:ring-accent/50"
           />
           <button
             onClick={create}

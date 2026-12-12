@@ -95,7 +95,7 @@ const KIND_ICONS: Record<string, { title: string; cls: string; paths: React.Reac
   },
 };
 
-function NoteIcon({ node }: { node: TreeNode }) {
+export function NoteIcon({ node }: { node: Pick<TreeNode, "path" | "kind"> }) {
   const kind = node.path.toLowerCase().endsWith(".excalidraw") ? "drawing" : node.kind || "note";
   const icon = KIND_ICONS[kind] ?? KIND_ICONS.note;
   return (
@@ -262,7 +262,7 @@ function TreeNodeItem({
               if (e.key === "Escape") onRenameCancel();
             }}
             onBlur={onRenameCancel}
-            className="flex-1 min-w-0 px-1 py-0 text-sm bg-white dark:bg-[#16162a] border border-accent rounded outline-none"
+            className="flex-1 min-w-0 px-1 py-0 text-sm bg-white dark:bg-sunk border border-accent rounded outline-none"
             onClick={(e) => e.stopPropagation()}
           />
         ) : (

@@ -120,7 +120,7 @@ export default function FlowchartDialog({ onInsert, onClose }: Props) {
   return (
     <div
       ref={ref}
-      className="absolute bottom-10 right-0 z-50 w-[360px] rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#1e1e2e] shadow-2xl flex flex-col"
+      className="absolute bottom-10 right-0 z-50 w-[360px] rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-surface shadow-2xl flex flex-col"
       style={{ maxHeight: "460px" }}
     >
       {/* Header */}
@@ -202,7 +202,7 @@ export default function FlowchartDialog({ onInsert, onClose }: Props) {
               value={customCode}
               onChange={(e) => setCustomCode(e.target.value)}
               placeholder={`graph TD\n    A[Start] --> B[End]`}
-              className="w-full h-40 p-2.5 text-xs font-mono rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-[#16162a] focus:outline-none focus:ring-1 focus:ring-accent/50 resize-none"
+              className="w-full h-40 p-2.5 text-xs font-mono rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-sunk focus:outline-none focus:ring-1 focus:ring-accent/50 resize-none"
               spellCheck={false}
             />
           </div>

@@ -6,6 +6,7 @@
 //   - 2026-10-15 — 3/4 — Squats 3×8 @ 80kg · Lunges 3×12 · Leg press — skipped: Calf raises
 
 import type { ChartSpec } from "../components/ChartView";
+import { appLocale } from "./locale";
 
 const ROUTINE_TAG_RE = /(^|\s)#routine(?=\s|$)/m;
 const TASK_RE = /^(\s*[-*+]\s+\[)([ xX])\](.*)$/;
@@ -187,7 +188,7 @@ export function sessionsChart(log: LogEntry[], weeks = 12): ChartSpec {
     kind: "bar",
     integer: true,
     title: "Sessions per week",
-    labels: starts.map((d) => d.toLocaleDateString(undefined, { month: "short", day: "numeric" })),
+    labels: starts.map((d) => d.toLocaleDateString(appLocale(), { month: "short", day: "numeric" })),
     series: [{ name: "Sessions", data: counts }],
   };
 }

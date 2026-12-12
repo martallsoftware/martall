@@ -89,6 +89,7 @@ export function useNote(onAfterSave?: () => void) {
         setSaving(true);
         try {
           await invoke("save_note", { path, content });
+          markSaved(path);
           onAfterSaveRef.current?.();
         } catch (err) {
           console.error("Failed to save note:", err);
@@ -98,6 +99,12 @@ export function useNote(onAfterSave?: () => void) {
     }, 500);
   }, []);
 
+  // The file was just written: show it as updated now (if it's still the open note).
+  const markSaved = (path: string) => {
+    const now = Math.floor(Date.now() / 1000);
+    setNote((prev) => (prev && prev.path === path ? { ...prev, modified: now } : prev));
+  };
+
   const saveNow = useCallback(async () => {
     const current = noteRef.current;
     if (!current) return;
@@ -105,6 +112,7 @@ export function useNote(onAfterSave?: () => void) {
     setSaving(true);
     try {
       await invoke("save_note", { path: current.path, content: current.content });
+      markSaved(current.path);
     } catch (err) {
       console.error("Failed to save note:", err);
     }

@@ -116,7 +116,7 @@ const ITEMS: { id: SidebarPanel; label: string; icon: React.ReactNode }[] = [
 
 export default function IconRail({ active, onSelect, onSettings }: Props) {
   return (
-    <div className="flex flex-col items-center w-12 flex-shrink-0 border-r border-gray-200 dark:border-gray-700/50 bg-gray-100 dark:bg-[#16162a] py-2">
+    <div className="flex flex-col items-center w-12 flex-shrink-0 border-r border-gray-200 dark:border-gray-700/50 bg-gray-100 dark:bg-sunk py-2">
       {/* Logo */}
       <div className="mb-3 text-accent" title="Martall">
         <svg width="26" height="26" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">

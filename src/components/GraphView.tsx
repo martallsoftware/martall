@@ -407,7 +407,8 @@ export default function GraphView({ onSelectNote, darkMode }: Props) {
     });
   };
 
-  const tagColor = "#22C55E";
+  // SVG fill attributes can't use CSS variables; read the (skin's) accent.
+  const tagColor = `rgb(${getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "34 197 94"})`;
   const noteColor = darkMode ? "#8B8B9E" : "#6B7280";
   const lineColor = darkMode ? "rgba(255,255,255,0.12)" : "rgba(0,0,0,0.1)";
   const isDraggingNode = dragRef.current?.type === "node";
@@ -616,16 +617,16 @@ export default function GraphView({ onSelectNote, darkMode }: Props) {
           style={{
             right: 16,
             top: 56,
-            backgroundColor: darkMode ? "#1e1e2e" : "#FFFFFF",
-            borderColor: darkMode ? "#333355" : "#D1D5DB",
+            backgroundColor: darkMode ? "rgb(var(--surface))" : "rgb(var(--white))",
+            borderColor: darkMode ? "rgb(var(--gray-700))" : "rgb(var(--gray-300))",
           }}
         >
           {/* Header */}
           <div
             className="flex items-center justify-between px-4 py-3 border-b"
-            style={{ borderColor: darkMode ? "#333355" : "#E5E7EB" }}
+            style={{ borderColor: darkMode ? "rgb(var(--gray-700))" : "rgb(var(--gray-200))" }}
           >
-            <span className="text-sm font-semibold truncate" style={{ color: darkMode ? "#E5E7EB" : "#1F2937" }}>
+            <span className="text-sm font-semibold truncate" style={{ color: darkMode ? "rgb(var(--gray-200))" : "rgb(var(--gray-800))" }}>
               {preview.title}
             </span>
             <div className="flex gap-1 ml-2 flex-shrink-0">
@@ -642,8 +643,8 @@ export default function GraphView({ onSelectNote, darkMode }: Props) {
                 onClick={() => setPreview(null)}
                 className="px-2 py-1 text-xs rounded-md transition-colors"
                 style={{
-                  color: darkMode ? "#9CA3AF" : "#6B7280",
-                  backgroundColor: darkMode ? "#2a2a4a" : "#F3F4F6",
+                  color: darkMode ? "rgb(var(--gray-400))" : "rgb(var(--gray-500))",
+                  backgroundColor: darkMode ? "rgb(var(--gray-700))" : "rgb(var(--gray-100))",
                 }}
               >
                 ✕
@@ -654,7 +655,7 @@ export default function GraphView({ onSelectNote, darkMode }: Props) {
           {/* Content */}
           <div
             className="flex-1 overflow-y-auto px-4 py-3 space-y-0.5"
-            style={{ color: darkMode ? "#D1D5DB" : "#374151" }}
+            style={{ color: darkMode ? "rgb(var(--gray-300))" : "rgb(var(--gray-700))" }}
           >
             {renderPreviewContent(preview.content)}
             {preview.content.split("\n").length > 30 && (
@@ -719,7 +720,7 @@ function Minimap({ nodes, edges, bounds, viewBox, darkMode, onCenter, onZoom }: 
       className="absolute bottom-3 right-3 z-10 rounded-lg border overflow-hidden shadow-lg"
       style={{
         backgroundColor: darkMode ? "rgba(22,22,42,0.9)" : "rgba(255,255,255,0.9)",
-        borderColor: darkMode ? "#333355" : "#D1D5DB",
+        borderColor: darkMode ? "rgb(var(--gray-700))" : "rgb(var(--gray-300))",
       }}
     >
       <svg
@@ -760,7 +761,7 @@ function Minimap({ nodes, edges, bounds, viewBox, darkMode, onCenter, onZoom }: 
             cx={n.x}
             cy={n.y}
             r={unit * (n.type === "tag" ? 3 : 1.6)}
-            fill={n.type === "tag" ? "#22C55E" : darkMode ? "#8B8B9E" : "#6B7280"}
+            fill={n.type === "tag" ? `rgb(${getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "34 197 94"})` : darkMode ? "#8B8B9E" : "#6B7280"}
           />
         ))}
         <rect

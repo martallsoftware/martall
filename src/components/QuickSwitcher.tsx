@@ -111,7 +111,7 @@ export default function QuickSwitcher({ vaultRoot, onSelectNote, onClose }: Prop
       onClick={onClose}
     >
       <div
-        className="w-[min(560px,90vw)] rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#252538] shadow-2xl overflow-hidden"
+        className="w-[min(560px,90vw)] rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-pop shadow-2xl overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         <input

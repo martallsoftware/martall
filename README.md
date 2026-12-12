@@ -261,6 +261,19 @@ Obsidian Excalidraw plugin use).
   stored in the vault in `.martall/weights.json` (syncs with the vault,
   survives *Refresh*), and follows renames, moves and deletes.
 
+### Skins (the app's look)
+- **Settings → Skin** changes the whole look: colours, accent, font and
+  corners. The pick shows straight away; **Save** keeps it, **Cancel** goes
+  back. Choosing *Dark* or *Light* yourself returns to the default look.
+- Skins are notes in the vault's **Skins** folder (same format as in lurix):
+  a `# Name` heading and a ```` ```skin ```` block with `base` (dark/light),
+  `accent`, `font` (system, rounded, serif, mono, condensed), `colors` (rail,
+  panel, base, sunk, card, pop, raised, text) and `corners` (rounded, soft,
+  square). Starters: Retro, Neon Night, Deep Ocean, Paper, Pocket Grey,
+  Graphite and Chalk. Copy one to make your own.
+- All UI colours are CSS variables (`src/styles.css`, used through
+  `tailwind.config.js`), which is what a skin sets.
+
 ### UI
 - **Movable split divider** between editor and preview. Drag to resize,
   double-click to reset to 50/50. The ratio is persisted to settings.

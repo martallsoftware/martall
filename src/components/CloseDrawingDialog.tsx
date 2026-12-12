@@ -17,7 +17,7 @@ export default function CloseDrawingDialog({ drawingName, noteName, onChoose, on
       onKeyDown={(e) => e.key === "Escape" && onCancel()}
       onClick={(e) => e.target === e.currentTarget && onCancel()}
     >
-      <div className="w-[440px] max-w-[calc(100vw-32px)] rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#1e1e2e] shadow-2xl">
+      <div className="w-[440px] max-w-[calc(100vw-32px)] rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-surface shadow-2xl">
         <div className="px-5 py-4 border-b border-gray-200 dark:border-gray-700">
           <h2 className="text-sm font-semibold text-gray-800 dark:text-gray-100">Update “{noteName}”?</h2>
           <p className="text-xs text-gray-500 mt-1">

@@ -3,6 +3,7 @@
 import type { ChartSpec } from "../components/ChartView";
 import { addDays, parseTaskLine, PRIORITY_EMOJI, type Priority, type Task } from "./task";
 import { todayIso } from "./routine";
+import { appLocale } from "./locale";
 
 export interface IndexedTask {
   due_date: string;
@@ -28,7 +29,7 @@ function mondayOf(iso: string): string {
 }
 
 function shortDate(iso: string): string {
-  return new Date(iso + "T00:00:00").toLocaleDateString(undefined, { month: "short", day: "numeric" });
+  return new Date(iso + "T00:00:00").toLocaleDateString(appLocale(), { month: "short", day: "numeric" });
 }
 
 /** Mondays of the last `weeks` weeks, oldest first. */
